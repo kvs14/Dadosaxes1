@@ -44,7 +44,7 @@ h3{font-size:13px;margin:32px 0 10px;font-weight:700;color:var(--mut);text-trans
 .lnk{background:none;border:0;color:var(--mut);font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;padding:8px}
 .rh{border-radius:20px;color:#fff;padding:28px 22px;text-align:center;box-shadow:0 12px 32px rgba(15,23,42,.18)}
 .rh .lg{border:4px solid #fff;margin-bottom:10px}.rh .eb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
-.rh h1{color:#fff;margin:4px 0 12px;font-size:32px}.rh p{margin:0;text-align:left;opacity:.96}
+.rh h1{color:#fff;margin:4px 0 12px;font-size:32px}.rh p{margin:0;text-align:left;opacity:.96;white-space:pre-line}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}.chips span{background:rgba(255,255,255,.22);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600}
 .ax{padding:16px}.axh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.axh b{font-size:16px}.axh span{font-size:13px;color:var(--mut);text-align:right}
 .axl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:8px}.axl b{font-size:17px}
@@ -54,7 +54,7 @@ details.it2{background:#fff;border:1px solid var(--line);border-radius:14px;marg
 details.it2 summary{list-style:none;cursor:pointer;padding:12px 14px}details.it2 summary::-webkit-details-marker{display:none}
 .sr{display:flex;gap:12px;align-items:center}.sr b{display:block}.sr small{color:var(--mut)}.sr .p{margin-left:auto;font-weight:700}
 .pb{height:6px;background:#e5e7eb;border-radius:3px;margin-top:10px;overflow:hidden}.pb i{display:block;width:0;height:100%;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.dd{padding:0 14px 14px;font-size:14px;color:#475569}.dd p{margin:0}
+.dd{padding:0 14px 14px;font-size:14px;color:#475569}.dd p{margin:0;white-space:pre-line}
 .lg{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;flex:none;object-fit:cover}
 .top{display:flex;gap:14px;align-items:center}
 .it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-family:inherit;font-size:15px}
@@ -74,6 +74,12 @@ input[type=range]{padding:0;accent-color:#2563eb}input[type=color]{width:60px;he
 <div id="app"></div>
 <script src="data.js"></script>
 <script>
+function showErr(m) {
+  document.getElementById("app").innerHTML = '<div class="card"><h2>Não consegui carregar o teste</h2><p class="mut">' + String(m).replace(/</g, "&lt;") +
+    '</p><p class="mut">Confira se o arquivo <b>data.js</b> está no repositório, com esse nome exato, e se não foi editado à mão. Se o problema continuar, envie o <b>data.js</b> original de novo.</p></div>';
+}
+window.addEventListener("error", (e) => showErr(e.message || "erro desconhecido"));
+if (!window.DATA) showErr("O arquivo data.js não foi encontrado ou tem um erro de sintaxe.");
 const AX = [
   ["eco", "Economia", "Estatista / Trabalhista", "Livre mercado"],
   ["soc", "Sociedade", "Progressista", "Conservador"],
@@ -90,7 +96,7 @@ const app = document.getElementById("app");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 // Cor de cada bloco: o nome do bloco da ideologia precisa conter a palavra da esquerda.
-const BLOCS = [["Mitadista", "#b91c1c"], ["Bittencourtista", "#1d4ed8"], ["Kavecista", "#15803d"]];
+const BLOCS = [["Mitadista", "#b91c1c"], ["Bittencourtista", "#1d4ed8"], ["Kavecista", "#15803d"], ["Crabista", "#d97706"]];
 const blocColor = (i) => (BLOCS.find(([k]) => (i.bloc || "").includes(k)) || [0, i.color])[1];
 const loadImg = (src) => new Promise((r) => { if (!src) return r(null); const m = new Image(); m.crossOrigin = "anonymous"; m.onload = () => r(m); m.onerror = () => r(null); m.src = src; });
 
@@ -134,7 +140,7 @@ function load() {
   try { const s = localStorage.getItem(KEY); if (s) return JSON.parse(s); } catch (e) {}
   return clone(window.DATA);
 }
-let D = load(), view = location.hash === "#editor" ? "editor" : "intro";
+let D = window.DATA ? load() : { questions: [], ideologies: [] }, view = location.hash === "#editor" ? "editor" : "intro";
 let q = 0, ans = [], tab = "i", sel = null;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
 
@@ -162,6 +168,7 @@ function logo(i, s) {
 }
 
 let showAll = false;
+const clean = (s) => esc(String(s || "").replace(/\*/g, "").trim());
 const dsc = (s, l, h) => { const a = Math.abs(s); if (a < 15) return "Equilibrado"; return (a < 40 ? "Levemente " : a < 70 ? "Moderadamente " : a < 90 ? "Fortemente " : "Extremamente ") + (s < 0 ? l : h).toLowerCase(); };
 
 function intro() {
@@ -193,7 +200,7 @@ function result() {
   return `<section class="rh" style="background:linear-gradient(135deg,${esc(c)},${esc(c)}bb)">
     ${logo(t.i, 88)}<div class="eb">Sua ideologia</div><h1>${esc(t.i.name)}</h1>
     <div class="chips"><span>${t.p}% de afinidade</span><span>${esc(t.i.bloc)}</span><span>${esc(t.i.spectrum)}</span></div>
-    <p>${esc(t.i.desc)}</p></section>
+    <p>${clean(t.i.desc)}</p></section>
   <h3>Seus eixos</h3>
   ${AX.map(([k, n, l, h], j) => { const hi = Math.round((S[k] + 100) / 2), lo = 100 - hi, [cl, ch] = AXC[k];
     return `<div class="card ax"><div class="axh"><b>${n}</b><span>${dsc(S[k], l, h)}</span></div>
@@ -203,7 +210,7 @@ function result() {
   ${list.map(({ i, p }) => `<details class="it2" style="border-left:5px solid ${esc(blocColor(i))}"><summary>
     <div class="sr">${logo(i, 40)}<span><b>${esc(i.name)}</b><small>${esc(i.bloc)}</small></span><span class="p">${p}%</span></div>
     <div class="pb"><i style="background:${esc(blocColor(i))}" data-w="${p}"></i></div></summary>
-    <div class="dd"><p>${esc(i.desc)}</p></div></details>`).join("")}
+    <div class="dd"><p>${clean(i.desc)}</p></div></details>`).join("")}
   <div class="row c"><button class="btn g" onclick="showAll=!showAll;render()">${showAll ? "Ver menos" : `Ver todas as ${D.ideologies.length} ideologias`}</button></div>
   <div class="row c"><button class="btn" onclick="shareCard()">Compartilhar resultado</button><button class="btn g" onclick="start()">Refazer o teste</button></div>
   <div class="foot"><button onclick="go('editor')">Editor</button></div>`;
@@ -232,11 +239,4 @@ function editor() {
     <button class="btn g" onclick="download()">Baixar data.js</button>
     <button class="btn g" onclick="discard()">Descartar rascunho</button>
     <button class="btn g" onclick="go('intro')">Sair</button></div>
-    <p class="sm">As mudanças ficam salvas só neste navegador até você baixar o data.js e colocá-lo no site.</p>
-    <div class="tabs"><button class="btn ${tab === "i" ? "" : "g"}" onclick="tab='i';sel=null;render()">Ideologias (${D.ideologies.length})</button>
-    <button class="btn ${tab === "q" ? "" : "g"}" onclick="tab='q';render()">Perguntas (${D.questions.length})</button></div>`;
-  if (tab === "q") {
-    return `<h1>Editor</h1>${bar}` + D.questions.map((x, n) => `<div class="card">
-      <textarea rows="3" oninput="eq(${n},'t',this.value)">${esc(x.t)}</textarea>
-      <select onchange="eq(${n},'a',this.value)">${AX.map(([k, nm]) => `<option value="${k}" ${x.a === k ? "selected" : ""}>${nm}</option>`).join("")}</select>
-      <select onchange="eq(${n},'s',+this.value)"><option value="1" ${x.s === 1 ? "selected" : ""}>Concordar leva ao pol
+    <p class="sm">As mudanças ficam salvas só neste navegador até você baixar o data.js e colocá-lo n
