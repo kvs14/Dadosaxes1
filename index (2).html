@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espectro Político Dadista</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8fafc;color:#0f172a;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:640px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:28px;margin:0 0 4px;font-weight:700}h2{font-size:20px;margin:8px 0;font-weight:600}h3{font-size:16px;margin:28px 0 8px;font-weight:600}
+.mut{color:#64748b;font-size:14px;margin:4px 0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid .card{margin:0;font-size:14px}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;background:#2563eb;color:#fff}
+.btn:hover{background:#1d4ed8}.btn.g{background:#e2e8f0;color:#0f172a}.btn.g:hover{background:#cbd5e1}.btn.r{background:#fee2e2;color:#b91c1c}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.bar{height:6px;background:#e2e8f0;border-radius:3px;margin-bottom:12px}.bar i{display:block;height:100%;background:#2563eb;border-radius:3px;transition:width .45s ease}
+.qc{text-align:center;padding:28px 18px}.qc h2{font-size:21px;font-weight:600;line-height:1.4}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
+.ans{display:block;width:100%;margin:8px 0;padding:14px;border-radius:10px;border:1.5px solid;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer}
+.a5{background:#dcfce7;border-color:#16a34a;color:#14532d}.a4{background:#f0fdf4;border-color:#86efac;color:#166534}
+.a3{background:#f1f5f9;border-color:#cbd5e1;color:#334155}.a2{background:#fff7ed;border-color:#fdba74;color:#9a3412}.a1{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.ans:hover{filter:brightness(.95)}
+.lg{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;flex:none;object-fit:cover}
+.top{display:flex;gap:14px;align-items:center}.top p{margin:2px 0}
+.ax{margin:14px 0}.ax .l{display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:4px}
+.b{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#e2e8f0}.b i{display:block;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin:8px 0;font-family:inherit;font-size:15px}
+button.it{cursor:pointer}button.it:hover{background:#f1f5f9}.it b{display:block}.it small{color:#64748b}.it .p{margin-left:auto;font-weight:600}
+input,textarea,select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px;background:#fff;margin:4px 0}
+input[type=range]{padding:0;accent-color:#2563eb}input[type=color]{width:60px;height:38px;padding:2px}
+.tabs{display:flex;gap:8px}.tabs .btn{flex:1}.sm{font-size:12px;color:#64748b}
+.foot{text-align:right;margin-top:40px}.foot button{background:none;border:0;color:#94a3b8;font-size:12px;cursor:pointer}
+.hero{padding:0;overflow:hidden;border-width:2px}.hd{display:flex;gap:14px;align-items:center;padding:18px;color:#fff}
+.hd h2{margin:0;color:#fff}.hd p{margin:2px 0;opacity:.92;font-size:14px}.hd .lg{border:3px solid #fff}.bd{padding:16px}.bd p{margin:0}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app>*{animation:up .4s ease both}#app>*:nth-child(2){animation-delay:.06s}#app>*:nth-child(3){animation-delay:.12s}#app>*:nth-child(n+4){animation-delay:.18s}
+.ans{transition:transform .12s,filter .12s}.ans:active,.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+const AX = [
+  ["eco", "Economia", "Estatista / Trabalhista", "Livre mercado"],
+  ["soc", "Sociedade", "Progressista", "Conservador"],
+  ["aut", "Autoridade", "Libertário", "Autoritário"],
+  ["nac", "Nação", "Cooperativo", "Nacionalista"],
+  ["reg", "Regionalismo", "Centralista", "Regionalista"],
+  ["rad", "Método", "Institucional", "Radical / Ruptura"]
+];
+const OPT = [["Concordo totalmente", 2, "a5"], ["Concordo", 1, "a4"], ["Neutro", 0, "a3"], ["Discordo", -1, "a2"], ["Discordo totalmente", -2, "a1"]];
+const KEY = "dadista_rascunho";
+const app = document.getElementById("app");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+// Cor de cada bloco: o nome do bloco da ideologia precisa conter a palavra da esquerda.
+const BLOCS = [["Mitadista", "#b91c1c"], ["Bittencourtista", "#1d4ed8"], ["Kavecista", "#15803d"]];
+const blocColor = (i) => (BLOCS.find(([k]) => (i.bloc || "").includes(k)) || [0, i.color])[1];
+const loadImg = (src) => new Promise((r) => { if (!src) return r(null); const m = new Image(); m.crossOrigin = "anonymous"; m.onload = () => r(m); m.onerror = () => r(null); m.src = src; });
+
+async function shareCard() {
+  try {
+    const S = scores(), t = rank(S)[0], c = blocColor(t.i), W = 1080, H = 1350;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const x = cv.getContext("2d");
+    x.fillStyle = "#f8fafc"; x.fillRect(0, 0, W, H);
+    x.fillStyle = c; x.fillRect(0, 0, W, 380);
+    const im = await loadImg(t.i.logo);
+    x.save(); x.beginPath(); x.arc(170, 190, 110, 0, 7); x.clip();
+    if (im) x.drawImage(im, 60, 80, 220, 220);
+    else { x.fillStyle = t.i.color; x.fillRect(60, 80, 220, 220); x.fillStyle = "#fff"; x.font = "700 120px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t.i.name[0], 170, 196); }
+    x.restore();
+    x.beginPath(); x.arc(170, 190, 110, 0, 7); x.lineWidth = 8; x.strokeStyle = "#fff"; x.stroke();
+    x.textAlign = "left"; x.textBaseline = "alphabetic"; x.fillStyle = "#fff";
+    x.font = "500 34px sans-serif"; x.fillText(t.p + "% de afinidade", 320, 130);
+    let fs = 64; do { x.font = `700 ${fs}px sans-serif`; fs -= 2; } while (x.measureText(t.i.name).width > 700 && fs > 30);
+    x.fillText(t.i.name, 320, 210);
+    x.font = "400 30px sans-serif"; x.fillText(t.i.bloc, 320, 265); x.fillText(t.i.spectrum, 320, 310);
+    AX.forEach(([k, n, l, h], j) => {
+      const y = 470 + j * 140, hi = Math.round((S[k] + 100) / 2), lo = 100 - hi;
+      x.textAlign = "left"; x.fillStyle = "#0f172a"; x.font = "700 32px sans-serif"; x.fillText(n, 60, y);
+      x.fillStyle = "#475569"; x.font = "400 26px sans-serif"; x.fillText(lo + "% " + l, 60, y + 40);
+      x.textAlign = "right"; x.fillText(h + " " + hi + "%", 1020, y + 40);
+      x.fillStyle = "#3b82f6"; x.fillRect(60, y + 56, (960 * lo) / 100, 22);
+      x.fillStyle = "#ef4444"; x.fillRect(60 + (960 * lo) / 100, y + 56, (960 * hi) / 100, 22);
+    });
+    x.textAlign = "center"; x.fillStyle = "#64748b"; x.font = "400 26px sans-serif";
+    x.fillText("Espectro Político Dadista · " + location.host + location.pathname, 540, 1315);
+    cv.toBlob(async (b) => {
+      const f = new File([b], "meu-resultado.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Meu resultado" }); } catch (e) {} return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "meu-resultado.png"; a.click();
+    }, "image/png");
+  } catch (e) { alert("Não consegui gerar a imagem. Se a logo vem de um link externo, tente enviá-la pelo Editor."); }
+}
+
+function load() {
+  try { const s = localStorage.getItem(KEY); if (s) return JSON.parse(s); } catch (e) {}
+  return clone(window.DATA);
+}
+let D = load(), view = location.hash === "#editor" ? "editor" : "intro";
+let q = 0, ans = [], tab = "i", sel = null;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+
+function go(v) { view = v; if (v === "editor") history.replaceState(null, "", "#editor"); else history.replaceState(null, "", location.pathname); render(); scrollTo(0, 0); }
+function start() { ans = D.questions.map(() => null); q = 0; go("quiz"); }
+function pick(v) { ans[q] = v; if (q < D.questions.length - 1) { q++; render(); } else go("result"); }
+function back() { if (q) { q--; render(); } else go("intro"); }
+
+function scores() {
+  return Object.fromEntries(AX.map(([k]) => {
+    const qs = D.questions.map((x, n) => [x, n]).filter(([x]) => x.a === k);
+    const sum = qs.reduce((t, [x, n]) => t + (ans[n] ?? 0) * x.s, 0);
+    return [k, qs.length ? Math.round((sum / (qs.length * 2)) * 100) : 0];
+  }));
+}
+function rank(S) {
+  return D.ideologies.map((i) => {
+    const d = Math.sqrt(AX.reduce((t, [k], n) => t + (S[k] - i.v[n]) ** 2, 0));
+    return { i, p: Math.max(0, Math.round(100 * (1 - d / 350))) };
+  }).sort((a, b) => b.p - a.p);
+}
+function logo(i, s) {
+  return i.logo ? `<img class="lg" src="${esc(i.logo)}" alt="" style="width:${s}px;height:${s}px">`
+    : `<span class="lg" style="width:${s}px;height:${s}px;background:${esc(i.color)};font-size:${s / 2.2}px">${esc((i.name || "?")[0])}</span>`;
+}
+
+function intro() {
+  return `<h1>Espectro Político Dadista</h1>
+  <p class="mut">Responda ${D.questions.length} perguntas e descubra qual das ${D.ideologies.length} correntes do universo dadista mais combina com você.</p>
+  <div class="grid" style="margin:16px 0">${AX.map(([, n, l, h]) => `<div class="card"><b>${n}</b><br><span class="mut">${l} × ${h}</span></div>`).join("")}</div>
+  <div class="row">${BLOCS.map(([k, c]) => `<span class="tag" style="background:${c}22;color:${c}">${k}</span>`).join("")}</div>
+  <button class="btn" onclick="start()">Começar o teste</button>
+  <div class="foot"><button onclick="go('editor')">Editor</button></div>`;
+}
+
+function quiz() {
+  const x = D.questions[q];
+  return `<div class="bar"><i style="width:${(Math.max(q - 1, 0) / D.questions.length) * 100}%" data-w="${(q / D.questions.length) * 100}"></i></div>
+  <p class="mut">Pergunta ${q + 1} de ${D.questions.length}</p>
+  <div class="card qc">${x.tipo === "c" ? '<span class="tag">Cenário</span>' : ""}<h2>${esc(x.t)}</h2></div>
+  ${OPT.map(([l, v, c]) => `<button class="ans ${c}" onclick="pick(${v})">${l}</button>`).join("")}
+  <div class="row"><button class="btn g" onclick="back()">Voltar</button></div>`;
+}
+
+function result() {
+  const S = scores(), R = rank(S), t = R[0];
+  return `<h1>Seu resultado</h1>
+  <div class="card hero" style="border-color:${esc(blocColor(t.i))}">
+    <div class="hd" style="background:${esc(blocColor(t.i))}">${logo(t.i, 72)}<div><p>${t.p}% de afinidade</p><h2>${esc(t.i.name)}</h2>
+    <p>${esc(t.i.bloc)} · ${esc(t.i.spectrum)}</p></div></div>
+    <div class="bd"><p>${esc(t.i.desc)}</p></div></div>
+  <h3>Seus eixos</h3>
+  ${AX.map(([k, n, l, h], j) => { const hi = Math.round((S[k] + 100) / 2), lo = 100 - hi;
+    return `<div class="ax"><b style="font-size:14px">${n}</b><div class="l"><span>${lo}% ${l}</span><span>${h} ${hi}%</span></div>
+    <div class="b"><i style="background:#3b82f6;transition-delay:${j * 120}ms" data-w="${lo}"></i><i style="background:#ef4444;transition-delay:${j * 120}ms" data-w="${hi}"></i></div></div>`; }).join("")}
+  <h3>Ideologias mais próximas</h3>
+  ${R.slice(1, 6).map(({ i, p }) => `<div class="it" style="border-left:5px solid ${esc(blocColor(i))}">${logo(i, 40)}<span><b>${esc(i.name)}</b><small>${esc(i.bloc)}</small></span><span class="p">${p}%</span></div>`).join("")}
+  <div class="row"><button class="btn" onclick="shareCard()">Compartilhar resultado</button><button class="btn g" onclick="start()">Refazer o teste</button></div>
+  <div class="foot"><button onclick="go('editor')">Editor</button></div>`;
+}
+
+/* ---------- Editor ---------- */
+const ed = (n, f, v) => { D.ideologies[n][f] = v; save(); };
+const setv = (n, k, v) => { D.ideologies[n].v[k] = +v; save(); document.getElementById("v" + k).textContent = v; };
+const eq = (n, f, v) => { D.questions[n][f] = v; save(); };
+function addI() { D.ideologies.push({ id: "nova-" + Date.now(), name: "Nova ideologia", bloc: "Sem bloco", spectrum: "Centro", color: "#8b5cf6", logo: "", v: [0, 0, 0, 0, 0, 0], desc: "" }); sel = D.ideologies.length - 1; save(); render(); }
+function addQ() { D.questions.push({ t: "Nova pergunta", a: "eco", s: 1, tipo: "a" }); save(); render(); }
+function del(list, n) { if (confirm("Excluir?")) { D[list].splice(n, 1); sel = null; save(); render(); } }
+function logoUp(n, f) { if (!f) return; const r = new FileReader(); r.onload = () => { ed(n, "logo", r.result); render(); }; r.readAsDataURL(f); }
+function download() {
+  const txt = "window.DATA = " + JSON.stringify(D, null, 1) + ";\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/javascript" })); a.download = "data.js"; a.click();
+  alert("Baixado. Substitua o data.js do site por este arquivo para todos verem as mudanças.");
+}
+function discard() { if (confirm("Descartar o rascunho e voltar aos dados do data.js?")) { localStorage.removeItem(KEY); D = clone(window.DATA); sel = null; render(); } }
+
+function editor() {
+  const bar = `<div class="row">
+    <button class="btn" onclick="${tab === "i" ? "addI()" : "addQ()"}">${tab === "i" ? "Nova ideologia" : "Nova pergunta"}</button>
+    <button class="btn g" onclick="download()">Baixar data.js</button>
+    <button class="btn g" onclick="discard()">Descartar rascunho</button>
+    <button class="btn g" onclick="go('intro')">Sair</button></div>
+    <p class="sm">As mudanças ficam salvas só neste navegador até você baixar o data.js e colocá-lo no site.</p>
+    <div class="tabs"><button class="btn ${tab === "i" ? "" : "g"}" onclick="tab='i';sel=null;render()">Ideologias (${D.ideologies.length})</button>
+    <button class="btn ${tab === "q" ? "" : "g"}" onclick="tab='q';render()">Perguntas (${D.questions.length})</button></div>`;
+  if (tab === "q") {
+    return `<h1>Editor</h1>${bar}` + D.questions.map((x, n) => `<div class="card">
+      <textarea rows="3" oninput="eq(${n},'t',this.value)">${esc(x.t)}</textarea>
+      <select onchange="eq(${n},'a',this.value)">${AX.map(([k, nm]) => `<option value="${k}" ${x.a === k ? "selected" : ""}>${nm}</option>`).join("")}</select>
+      <select onchange="eq(${n},'s',+this.value)"><option value="1" ${x.s === 1 ? "selected" : ""}>Concordar leva ao polo direito (+)</option><option value="-1" ${x.s === -1 ? "selected" : ""}>Concordar leva ao polo esquerdo (-)</option></select>
+      <select onchange="eq(${n},'tipo',this.value)"><option value="a" ${x.tipo !== "c" ? "selected" : ""}>Afirmação</option><option value="c" ${x.tipo === "c" ? "selected" : ""}>Cenário</option></select>
+      <button class="btn r" onclick="del('questions',${n})">Excluir</button></div>`).join("");
+  }
+  if (sel === null) {
+    return `<h1>Editor</h1>${bar}` + D.ideologies.map((i, n) => `<button class="it" onclick="sel=${n};render()">${logo(i, 36)}<span><b>${esc(i.name)}</b><small>${esc(i.bloc)}</small></span><span class="p sm">Editar</span></button>`).join("");
+  }
+  const i = D.ideologies[sel];
+  return `<h1>Editor</h1>${bar}<div class="card">
+    <div class="top">${logo(i, 64)}<div style="flex:1"><input type="file" accept="image/*" onchange="logoUp(${sel},this.files[0])">
+    <input placeholder="ou cole a URL da logo" value="${i.logo.startsWith("data:") ? "" : esc(i.logo)}" oninput="ed(${sel},'logo',this.value)"></div></div>
+    ${i.logo ? `<button class="btn g" onclick="ed(${sel},'logo','');render()">Remover logo</button>` : ""}
+    <input placeholder="Nome" value="${esc(i.name)}" oninput="ed(${sel},'name',this.value)">
+    <input placeholder="Bloco" value="${esc(i.bloc)}" oninput="ed(${sel},'bloc',this.value)">
+    <input placeholder="Espectro" value="${esc(i.spectrum)}" oninput="ed(${sel},'spectrum',this.value)">
+    <textarea rows="4" placeholder="Descrição" oninput="ed(${sel},'desc',this.value)">${esc(i.desc)}</textarea>
+    <label class="sm">Cor<br><input type="color" value="${esc(i.color)}" oninput="ed(${sel},'color',this.value)"></label>
+    ${AX.map(([, n, l, h], k) => `<div><div class="l sm" style="display:flex;justify-content:space-between"><span>${l}</span><b>${n}: <span id="v${k}">${i.v[k]}</span></b><span>${h}</span></div>
+      <input type="range" min="-100" max="100" value="${i.v[k]}" oninput="setv(${sel},${k},this.value)"></div>`).join("")}
+    <div class="row"><button class="btn" onclick="sel=null;render()">Concluir</button><button class="btn r" onclick="del('ideologies',${sel})">Excluir</button></div></div>`;
+}
+
+function render() {
+  app.innerHTML = { intro, quiz, result, editor }[view]();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("[data-w]").forEach((e) => (e.style.width = e.dataset.w + "%"))));
+}
+render();
+</script>
+</body>
+</html>
