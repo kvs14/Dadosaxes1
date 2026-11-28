@@ -3,44 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Espectro Político Dadista</title>
+<title>Dadosaxes · Espectro Político Dadista</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="description" content="Teste político em 6 eixos para o universo dadista. Descubra qual das 21 correntes combina com você.">
+<meta property="og:title" content="Dadosaxes · Espectro Político Dadista">
+<meta property="og:description" content="Descubra sua ideologia no universo dadista.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🗳️%3C/text%3E%3C/svg%3E">
 <style>
+:root{--p:#2563eb;--ink:#0f172a;--mut:#64748b;--line:#e5e7eb}
 *{box-sizing:border-box}
-body{margin:0;background:#f8fafc;color:#0f172a;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-#app{max-width:640px;margin:0 auto;padding:24px 16px 56px}
-h1{font-size:28px;margin:0 0 4px;font-weight:700}h2{font-size:20px;margin:8px 0;font-weight:600}h3{font-size:16px;margin:28px 0 8px;font-weight:600}
-.mut{color:#64748b;font-size:14px;margin:4px 0}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(15,23,42,.05)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid .card{margin:0;font-size:14px}
-.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;background:#2563eb;color:#fff}
-.btn:hover{background:#1d4ed8}.btn.g{background:#e2e8f0;color:#0f172a}.btn.g:hover{background:#cbd5e1}.btn.r{background:#fee2e2;color:#b91c1c}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.bar{height:6px;background:#e2e8f0;border-radius:3px;margin-bottom:12px}.bar i{display:block;height:100%;background:#2563eb;border-radius:3px;transition:width .45s ease}
-.qc{text-align:center;padding:28px 18px}.qc h2{font-size:21px;font-weight:600;line-height:1.4}
-.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
-.ans{display:block;width:100%;margin:8px 0;padding:14px;border-radius:10px;border:1.5px solid;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer}
-.a5{background:#dcfce7;border-color:#16a34a;color:#14532d}.a4{background:#f0fdf4;border-color:#86efac;color:#166534}
-.a3{background:#f1f5f9;border-color:#cbd5e1;color:#334155}.a2{background:#fff7ed;border-color:#fdba74;color:#9a3412}.a1{background:#fee2e2;border-color:#ef4444;color:#991b1b}
-.ans:hover{filter:brightness(.95)}
+body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:720px;margin:0 auto;padding:12px 16px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.02em;cursor:pointer;background:none;border:0;font-family:inherit;color:var(--ink);padding:0}.brand span{color:var(--p)}
+#app{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:21px;margin:8px 0;font-weight:700}
+h3{font-size:13px;margin:32px 0 10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.mut{color:var(--mut);font-size:14px;margin:4px 0}.sm{font-size:12px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.intro{text-align:center;padding:20px 0 4px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1d4ed8;background:#dbeafe;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.lead{color:#475569;font-size:17px;max-width:520px;margin:8px auto 20px}
+.stats{display:flex;justify-content:center;gap:10px;margin:0 0 22px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 18px;font-size:13px;color:var(--mut)}.stats b{display:block;font-size:24px;color:var(--ink);line-height:1.1}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;background:var(--p);color:#fff;transition:transform .12s,background .15s}
+.btn:hover{background:#1d4ed8}.btn:active{transform:scale(.97)}.btn.g{background:#e2e8f0;color:var(--ink)}.btn.g:hover{background:#cbd5e1}.btn.r{background:#fee2e2;color:#b91c1c}
+.btn.lg{padding:16px 36px;font-size:17px;border-radius:14px;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.row.c{justify-content:center}
+.axg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.axc{margin:0;padding:14px}.axc b{font-size:15px}
+.pair{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:8px 0}.pair i{flex:1}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:6px}
+.bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--p);border-radius:4px;transition:width .45s ease}
+.qc{text-align:center;padding:34px 20px;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0 0 14px}
+.qc h2{font-size:22px;font-weight:600;line-height:1.4;margin:10px 0 0}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px}
+.ans{display:block;width:100%;margin:10px 0;padding:16px;border-radius:12px;border:0;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.12);transition:transform .12s,filter .12s}
+.ans:hover{transform:translateY(-1px);filter:brightness(.97)}.ans:active{transform:scale(.98)}
+.a5{background:#16a34a;color:#fff}.a4{background:#86efac;color:#14532d}.a3{background:#e5e7eb;color:#374151}.a2{background:#fdba74;color:#7c2d12}.a1{background:#dc2626;color:#fff}
+.lnk{background:none;border:0;color:var(--mut);font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;padding:8px}
+.rh{border-radius:20px;color:#fff;padding:28px 22px;text-align:center;box-shadow:0 12px 32px rgba(15,23,42,.18)}
+.rh .lg{border:4px solid #fff;margin-bottom:10px}.rh .eb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.rh h1{color:#fff;margin:4px 0 12px;font-size:32px}.rh p{margin:0;text-align:left;opacity:.96}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}.chips span{background:rgba(255,255,255,.22);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.ax{padding:16px}.axh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.axh b{font-size:16px}.axh span{font-size:13px;color:var(--mut);text-align:right}
+.axl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:8px}.axl b{font-size:17px}
+.b{position:relative;display:flex;height:16px;border-radius:8px;overflow:hidden;background:#e5e7eb}
+.b i{display:block;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}.b:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff}
+details.it2{background:#fff;border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+details.it2 summary{list-style:none;cursor:pointer;padding:12px 14px}details.it2 summary::-webkit-details-marker{display:none}
+.sr{display:flex;gap:12px;align-items:center}.sr b{display:block}.sr small{color:var(--mut)}.sr .p{margin-left:auto;font-weight:700}
+.pb{height:6px;background:#e5e7eb;border-radius:3px;margin-top:10px;overflow:hidden}.pb i{display:block;width:0;height:100%;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.dd{padding:0 14px 14px;font-size:14px;color:#475569}.dd p{margin:0}
 .lg{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;flex:none;object-fit:cover}
-.top{display:flex;gap:14px;align-items:center}.top p{margin:2px 0}
-.ax{margin:14px 0}.ax .l{display:flex;justify-content:space-between;font-size:13px;color:#475569;margin-bottom:4px}
-.b{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#e2e8f0}.b i{display:block;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin:8px 0;font-family:inherit;font-size:15px}
-button.it{cursor:pointer}button.it:hover{background:#f1f5f9}.it b{display:block}.it small{color:#64748b}.it .p{margin-left:auto;font-weight:600}
+.top{display:flex;gap:14px;align-items:center}
+.it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-family:inherit;font-size:15px}
+button.it{cursor:pointer}button.it:hover{background:#f1f5f9}.it b{display:block}.it small{color:var(--mut)}.it .p{margin-left:auto;font-weight:600}
 input,textarea,select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px;background:#fff;margin:4px 0}
 input[type=range]{padding:0;accent-color:#2563eb}input[type=color]{width:60px;height:38px;padding:2px}
-.tabs{display:flex;gap:8px}.tabs .btn{flex:1}.sm{font-size:12px;color:#64748b}
-.foot{text-align:right;margin-top:40px}.foot button{background:none;border:0;color:#94a3b8;font-size:12px;cursor:pointer}
-.hero{padding:0;overflow:hidden;border-width:2px}.hd{display:flex;gap:14px;align-items:center;padding:18px;color:#fff}
-.hd h2{margin:0;color:#fff}.hd p{margin:2px 0;opacity:.92;font-size:14px}.hd .lg{border:3px solid #fff}.bd{padding:16px}.bd p{margin:0}
+.tabs{display:flex;gap:8px}.tabs .btn{flex:1}
+.foot{text-align:center;margin-top:40px}.foot button{background:none;border:0;color:#94a3b8;font-size:12px;cursor:pointer}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #app>*{animation:up .4s ease both}#app>*:nth-child(2){animation-delay:.06s}#app>*:nth-child(3){animation-delay:.12s}#app>*:nth-child(n+4){animation-delay:.18s}
-.ans{transition:transform .12s,filter .12s}.ans:active,.btn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){h1{font-size:26px}.axg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<header class="nav"><div class="in"><button class="brand" onclick="go('intro')">Dados<span>axes</span></button></div></header>
 <div id="app"></div>
 <script src="data.js"></script>
 <script>
@@ -54,6 +84,8 @@ const AX = [
 ];
 const OPT = [["Concordo totalmente", 2, "a5"], ["Concordo", 1, "a4"], ["Neutro", 0, "a3"], ["Discordo", -1, "a2"], ["Discordo totalmente", -2, "a1"]];
 const KEY = "dadista_rascunho";
+// Cores de cada eixo: [polo esquerdo, polo direito]
+const AXC = { eco: ["#dc2626", "#2563eb"], soc: ["#16a34a", "#9333ea"], aut: ["#0ea5e9", "#f97316"], nac: ["#14b8a6", "#e11d48"], reg: ["#ca8a04", "#6366f1"], rad: ["#64748b", "#b91c1c"] };
 const app = document.getElementById("app");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -85,11 +117,11 @@ async function shareCard() {
       x.textAlign = "left"; x.fillStyle = "#0f172a"; x.font = "700 32px sans-serif"; x.fillText(n, 60, y);
       x.fillStyle = "#475569"; x.font = "400 26px sans-serif"; x.fillText(lo + "% " + l, 60, y + 40);
       x.textAlign = "right"; x.fillText(h + " " + hi + "%", 1020, y + 40);
-      x.fillStyle = "#3b82f6"; x.fillRect(60, y + 56, (960 * lo) / 100, 22);
-      x.fillStyle = "#ef4444"; x.fillRect(60 + (960 * lo) / 100, y + 56, (960 * hi) / 100, 22);
+      x.fillStyle = AXC[k][0]; x.fillRect(60, y + 56, (960 * lo) / 100, 22);
+      x.fillStyle = AXC[k][1]; x.fillRect(60 + (960 * lo) / 100, y + 56, (960 * hi) / 100, 22);
     });
     x.textAlign = "center"; x.fillStyle = "#64748b"; x.font = "400 26px sans-serif";
-    x.fillText("Espectro Político Dadista · " + location.host + location.pathname, 540, 1315);
+    x.fillText("Dadosaxes · " + location.host + location.pathname, 540, 1315);
     cv.toBlob(async (b) => {
       const f = new File([b], "meu-resultado.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Meu resultado" }); } catch (e) {} return; }
@@ -129,40 +161,54 @@ function logo(i, s) {
     : `<span class="lg" style="width:${s}px;height:${s}px;background:${esc(i.color)};font-size:${s / 2.2}px">${esc((i.name || "?")[0])}</span>`;
 }
 
+let showAll = false;
+const dsc = (s, l, h) => { const a = Math.abs(s); if (a < 15) return "Equilibrado"; return (a < 40 ? "Levemente " : a < 70 ? "Moderadamente " : a < 90 ? "Fortemente " : "Extremamente ") + (s < 0 ? l : h).toLowerCase(); };
+
 function intro() {
-  return `<h1>Espectro Político Dadista</h1>
-  <p class="mut">Responda ${D.questions.length} perguntas e descubra qual das ${D.ideologies.length} correntes do universo dadista mais combina com você.</p>
-  <div class="grid" style="margin:16px 0">${AX.map(([, n, l, h]) => `<div class="card"><b>${n}</b><br><span class="mut">${l} × ${h}</span></div>`).join("")}</div>
-  <div class="row">${BLOCS.map(([k, c]) => `<span class="tag" style="background:${c}22;color:${c}">${k}</span>`).join("")}</div>
-  <button class="btn" onclick="start()">Começar o teste</button>
+  return `<section class="intro"><span class="eyebrow">Teste político · Universo dadista</span>
+  <h1>Onde você está no espectro dadista?</h1>
+  <p class="lead">Responda ${D.questions.length} perguntas e descubra sua posição em ${AX.length} eixos e qual das ${D.ideologies.length} correntes mais combina com você.</p>
+  <div class="stats"><div><b>${D.questions.length}</b>perguntas</div><div><b>${AX.length}</b>eixos</div><div><b>${D.ideologies.length}</b>ideologias</div></div>
+  <button class="btn lg" onclick="start()">Começar o teste</button>
+  <p class="mut" style="margin-top:12px">Leva cerca de 5 minutos. Não há resposta certa.</p></section>
+  <h3>Os eixos</h3>
+  <div class="axg">${AX.map(([k, n, l, h]) => `<div class="card axc"><b>${n}</b><div class="pair"><i style="background:${AXC[k][0]}"></i><i style="background:${AXC[k][1]}"></i></div><span class="sm">${l} × ${h}</span></div>`).join("")}</div>
+  <h3>Os blocos</h3>
+  <div class="row">${BLOCS.map(([k, c]) => `<span class="tag" style="background:${c}22;color:${c}">Bloco ${k}</span>`).join("")}</div>
   <div class="foot"><button onclick="go('editor')">Editor</button></div>`;
 }
 
 function quiz() {
-  const x = D.questions[q];
-  return `<div class="bar"><i style="width:${(Math.max(q - 1, 0) / D.questions.length) * 100}%" data-w="${(q / D.questions.length) * 100}"></i></div>
-  <p class="mut">Pergunta ${q + 1} de ${D.questions.length}</p>
+  const x = D.questions[q], N = D.questions.length;
+  return `<div><div class="meta"><span>Pergunta ${q + 1} de ${N}</span><span>${Math.round((q / N) * 100)}%</span></div>
+  <div class="bar"><i style="width:${(Math.max(q - 1, 0) / N) * 100}%" data-w="${(q / N) * 100}"></i></div></div>
   <div class="card qc">${x.tipo === "c" ? '<span class="tag">Cenário</span>' : ""}<h2>${esc(x.t)}</h2></div>
-  ${OPT.map(([l, v, c]) => `<button class="ans ${c}" onclick="pick(${v})">${l}</button>`).join("")}
-  <div class="row"><button class="btn g" onclick="back()">Voltar</button></div>`;
+  <div>${OPT.map(([l, v, c]) => `<button class="ans ${c}" onclick="pick(${v})">${l}</button>`).join("")}</div>
+  <div class="row c"><button class="lnk" onclick="back()">← Voltar</button></div>`;
 }
 
 function result() {
-  const S = scores(), R = rank(S), t = R[0];
-  return `<h1>Seu resultado</h1>
-  <div class="card hero" style="border-color:${esc(blocColor(t.i))}">
-    <div class="hd" style="background:${esc(blocColor(t.i))}">${logo(t.i, 72)}<div><p>${t.p}% de afinidade</p><h2>${esc(t.i.name)}</h2>
-    <p>${esc(t.i.bloc)} · ${esc(t.i.spectrum)}</p></div></div>
-    <div class="bd"><p>${esc(t.i.desc)}</p></div></div>
+  const S = scores(), R = rank(S), t = R[0], c = blocColor(t.i);
+  const list = showAll ? R.slice(1) : R.slice(1, 6);
+  return `<section class="rh" style="background:linear-gradient(135deg,${esc(c)},${esc(c)}bb)">
+    ${logo(t.i, 88)}<div class="eb">Sua ideologia</div><h1>${esc(t.i.name)}</h1>
+    <div class="chips"><span>${t.p}% de afinidade</span><span>${esc(t.i.bloc)}</span><span>${esc(t.i.spectrum)}</span></div>
+    <p>${esc(t.i.desc)}</p></section>
   <h3>Seus eixos</h3>
-  ${AX.map(([k, n, l, h], j) => { const hi = Math.round((S[k] + 100) / 2), lo = 100 - hi;
-    return `<div class="ax"><b style="font-size:14px">${n}</b><div class="l"><span>${lo}% ${l}</span><span>${h} ${hi}%</span></div>
-    <div class="b"><i style="background:#3b82f6;transition-delay:${j * 120}ms" data-w="${lo}"></i><i style="background:#ef4444;transition-delay:${j * 120}ms" data-w="${hi}"></i></div></div>`; }).join("")}
+  ${AX.map(([k, n, l, h], j) => { const hi = Math.round((S[k] + 100) / 2), lo = 100 - hi, [cl, ch] = AXC[k];
+    return `<div class="card ax"><div class="axh"><b>${n}</b><span>${dsc(S[k], l, h)}</span></div>
+    <div class="axl"><span style="color:${cl}"><b>${lo}%</b> ${l}</span><span style="color:${ch};text-align:right">${h} <b>${hi}%</b></span></div>
+    <div class="b"><i style="background:${cl};transition-delay:${j * 120}ms" data-w="${lo}"></i><i style="background:${ch};transition-delay:${j * 120}ms" data-w="${hi}"></i></div></div>`; }).join("")}
   <h3>Ideologias mais próximas</h3>
-  ${R.slice(1, 6).map(({ i, p }) => `<div class="it" style="border-left:5px solid ${esc(blocColor(i))}">${logo(i, 40)}<span><b>${esc(i.name)}</b><small>${esc(i.bloc)}</small></span><span class="p">${p}%</span></div>`).join("")}
-  <div class="row"><button class="btn" onclick="shareCard()">Compartilhar resultado</button><button class="btn g" onclick="start()">Refazer o teste</button></div>
+  ${list.map(({ i, p }) => `<details class="it2" style="border-left:5px solid ${esc(blocColor(i))}"><summary>
+    <div class="sr">${logo(i, 40)}<span><b>${esc(i.name)}</b><small>${esc(i.bloc)}</small></span><span class="p">${p}%</span></div>
+    <div class="pb"><i style="background:${esc(blocColor(i))}" data-w="${p}"></i></div></summary>
+    <div class="dd"><p>${esc(i.desc)}</p></div></details>`).join("")}
+  <div class="row c"><button class="btn g" onclick="showAll=!showAll;render()">${showAll ? "Ver menos" : `Ver todas as ${D.ideologies.length} ideologias`}</button></div>
+  <div class="row c"><button class="btn" onclick="shareCard()">Compartilhar resultado</button><button class="btn g" onclick="start()">Refazer o teste</button></div>
   <div class="foot"><button onclick="go('editor')">Editor</button></div>`;
 }
+document.addEventListener("keydown", (e) => { if (view === "quiz" && e.key >= "1" && e.key <= "5") pick(OPT[+e.key - 1][1]); });
 
 /* ---------- Editor ---------- */
 const ed = (n, f, v) => { D.ideologies[n][f] = v; save(); };
@@ -193,33 +239,4 @@ function editor() {
     return `<h1>Editor</h1>${bar}` + D.questions.map((x, n) => `<div class="card">
       <textarea rows="3" oninput="eq(${n},'t',this.value)">${esc(x.t)}</textarea>
       <select onchange="eq(${n},'a',this.value)">${AX.map(([k, nm]) => `<option value="${k}" ${x.a === k ? "selected" : ""}>${nm}</option>`).join("")}</select>
-      <select onchange="eq(${n},'s',+this.value)"><option value="1" ${x.s === 1 ? "selected" : ""}>Concordar leva ao polo direito (+)</option><option value="-1" ${x.s === -1 ? "selected" : ""}>Concordar leva ao polo esquerdo (-)</option></select>
-      <select onchange="eq(${n},'tipo',this.value)"><option value="a" ${x.tipo !== "c" ? "selected" : ""}>Afirmação</option><option value="c" ${x.tipo === "c" ? "selected" : ""}>Cenário</option></select>
-      <button class="btn r" onclick="del('questions',${n})">Excluir</button></div>`).join("");
-  }
-  if (sel === null) {
-    return `<h1>Editor</h1>${bar}` + D.ideologies.map((i, n) => `<button class="it" onclick="sel=${n};render()">${logo(i, 36)}<span><b>${esc(i.name)}</b><small>${esc(i.bloc)}</small></span><span class="p sm">Editar</span></button>`).join("");
-  }
-  const i = D.ideologies[sel];
-  return `<h1>Editor</h1>${bar}<div class="card">
-    <div class="top">${logo(i, 64)}<div style="flex:1"><input type="file" accept="image/*" onchange="logoUp(${sel},this.files[0])">
-    <input placeholder="ou cole a URL da logo" value="${i.logo.startsWith("data:") ? "" : esc(i.logo)}" oninput="ed(${sel},'logo',this.value)"></div></div>
-    ${i.logo ? `<button class="btn g" onclick="ed(${sel},'logo','');render()">Remover logo</button>` : ""}
-    <input placeholder="Nome" value="${esc(i.name)}" oninput="ed(${sel},'name',this.value)">
-    <input placeholder="Bloco" value="${esc(i.bloc)}" oninput="ed(${sel},'bloc',this.value)">
-    <input placeholder="Espectro" value="${esc(i.spectrum)}" oninput="ed(${sel},'spectrum',this.value)">
-    <textarea rows="4" placeholder="Descrição" oninput="ed(${sel},'desc',this.value)">${esc(i.desc)}</textarea>
-    <label class="sm">Cor<br><input type="color" value="${esc(i.color)}" oninput="ed(${sel},'color',this.value)"></label>
-    ${AX.map(([, n, l, h], k) => `<div><div class="l sm" style="display:flex;justify-content:space-between"><span>${l}</span><b>${n}: <span id="v${k}">${i.v[k]}</span></b><span>${h}</span></div>
-      <input type="range" min="-100" max="100" value="${i.v[k]}" oninput="setv(${sel},${k},this.value)"></div>`).join("")}
-    <div class="row"><button class="btn" onclick="sel=null;render()">Concluir</button><button class="btn r" onclick="del('ideologies',${sel})">Excluir</button></div></div>`;
-}
-
-function render() {
-  app.innerHTML = { intro, quiz, result, editor }[view]();
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("[data-w]").forEach((e) => (e.style.width = e.dataset.w + "%"))));
-}
-render();
-</script>
-</body>
-</html>
+      <select onchange="eq(${n},'s',+this.value)"><option value="1" ${x.s === 1 ? "selected" : ""}>Concordar leva ao pol
