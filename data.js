@@ -1,145 +1,184 @@
+// DADOS DO TESTE. Edite pelo Editor do site (index.html#editor) e baixe um novo data.js,
+// ou altere este arquivo à mão. Eixos em v: [eco, soc, aut, nac, reg, rad], de -100 a 100.
+// Perguntas: a = eixo, s = +1/-1 (para onde concordar empurra), tipo = "c" (cenário) ou "a" (afirmação).
 window.DATA = {
  "questions": [
   {
-   "t": "O governo brasileiro do RP tem foco muito grande no Norte-Nordeste.",
-   "a": "eco",
-   "s": 1,
-   "tipo": "a"
-  },
-  {
-   "t": "O salário mínimo e os direitos trabalhistas devem ser protegidos pelo Estado, mesmo que o crescimento seja menor.",
-   "a": "eco",
-   "s": -1,
-   "tipo": "a"
-  },
-  {
-   "t": "Em um cenário de crise política, como em 77, uma ditadura pode ser melhor do que a democracia.",
+   "t": "Você é governador de Santa Catarina e pode privatizar as estatais do estado para atrair investimento. Você privatiza.",
    "a": "eco",
    "s": 1,
    "tipo": "c"
   },
   {
-   "t": "Setores estratégicos, como energia e transporte, devem ficar nas mãos do Estado.",
+   "t": "Os sindicatos e as bases trabalhistas devem ter peso real nas decisões do governo, como defende o Benismo.",
    "a": "eco",
    "s": -1,
    "tipo": "a"
   },
   {
-   "t": "O decreto que proibiu as religiões de matriz africana foi uma má decisão ",
+   "t": "Dois partidos disputam o seu voto: um promete cortar impostos das empresas, o outro ampliar programas sociais. Você fica com o corte de impostos.",
+   "a": "eco",
+   "s": 1,
+   "tipo": "c"
+  },
+  {
+   "t": "Na Guanabara, serviços essenciais como transporte e energia devem ser públicos, mesmo que deem prejuízo.",
+   "a": "eco",
+   "s": -1,
+   "tipo": "a"
+  },
+  {
+   "t": "A economia catarinense cresce porque é mais livre. O Brasil inteiro deveria copiar esse modelo.",
+   "a": "eco",
+   "s": 1,
+   "tipo": "a"
+  },
+  {
+   "t": "Um prefeito é acusado de discurso de ódio contra minorias, mas tem aprovação alta. Ele deve ser afastado.",
+   "a": "soc",
+   "s": -1,
+   "tipo": "c"
+  },
+  {
+   "t": "A democracia cristã catarinense mostra que religião e política caminham bem juntas.",
+   "a": "soc",
+   "s": 1,
+   "tipo": "a"
+  },
+  {
+   "t": "O Congresso vota igualdade plena de direitos para casais homoafetivos e seu partido fecha questão contra. Você vota a favor mesmo assim.",
+   "a": "soc",
+   "s": -1,
+   "tipo": "c"
+  },
+  {
+   "t": "A moral tradicional deve ser defendida pelo governo, mesmo que a imprensa e a oposição reclamem.",
+   "a": "soc",
+   "s": 1,
+   "tipo": "a"
+  },
+  {
+   "t": "O Brasil deve ser um país laico, sem influência de igrejas nas leis.",
    "a": "soc",
    "s": -1,
    "tipo": "a"
   },
   {
-   "t": "A religião, especialmente o catolicismo, deve ter papel central nas leis e na educação do país.",
-   "a": "soc",
-   "s": 1,
-   "tipo": "a"
-  },
-  {
-   "t": "Se um programa ajuda a diminuir a desigualdade entre mais pobres e mais ricos, ele logicamente é positivo.",
-   "a": "soc",
-   "s": -1,
-   "tipo": "a"
-  },
-  {
-   "t": "A tradição e os costumes do passado precisam ser defendidos pelo governo.",
-   "a": "soc",
-   "s": 1,
-   "tipo": "a"
-  },
-  {
-   "t": "O Congresso trava as reformas do governo. O presidente deve poder governar por atos institucionais.",
+   "t": "Como no golpe de 79, o Congresso está paralisado e um grupo militar propõe assumir o poder temporariamente. Você apoia.",
    "a": "aut",
    "s": 1,
    "tipo": "c"
   },
   {
-   "t": "Se a imprensa publica mente contra o governo. Ela deve ser proibida.",
-   "a": "aut",
-   "s": 1,
-   "tipo": "c"
-  },
-  {
-   "t": "Se a população não vota bem, o correto é ela não ter o direito de ir as urnas.",
-   "a": "aut",
-   "s": 1,
-   "tipo": "a"
-  },
-  {
-   "t": "Ninguém deve ser preso ou perder direitos políticos sem processo justo, nem em estado de exceção.",
+   "t": "A ditadura de Cabrobó mostra que governos sem oposição acabam em abusos.",
    "a": "aut",
    "s": -1,
    "tipo": "a"
   },
   {
-   "t": "O Brasil deveria se aproximar da AFRAP e se afastar do ocidente.",
+   "t": "O Militarismo Bulbassista propõe entregar a segurança do país às Forças Armadas, com hierarquia e disciplina. Você concorda.",
+   "a": "aut",
+   "s": 1,
+   "tipo": "c"
+  },
+  {
+   "t": "Um governador adversário usa a imprensa para publicar denúncias contra você. Você defende o direito dele de fazer isso.",
+   "a": "aut",
+   "s": -1,
+   "tipo": "c"
+  },
+  {
+   "t": "Casos como o de Cabrobó e o de Spencer mostram por que o poder precisa de limites.",
+   "a": "aut",
+   "s": -1,
+   "tipo": "a"
+  },
+  {
+   "t": "Um acordo estrangeiro traria investimentos ao Brasil, mas limitaria decisões do país. Você veta.",
    "a": "nac",
    "s": 1,
    "tipo": "c"
   },
   {
-   "t": "As medidas de Thiago Bittencourt durante seu mandato para manter a ordem foram corretas, mesmo que socialmente erradas.",
+   "t": "A identidade nacional brasileira deve vir antes de interesses estrangeiros.",
    "a": "nac",
    "s": 1,
    "tipo": "a"
   },
   {
-   "t": "No momento que o Brasil pode ter vantagem se aliando a um grupo, participar vale mais do que preservar a autonomia total.",
+   "t": "O Brasil é convidado a integrar um bloco de cooperação internacional. Você aceita, mesmo perdendo parte da autonomia.",
    "a": "nac",
    "s": -1,
    "tipo": "c"
   },
   {
-   "t": "A pátria é só um acidente de nascimento; o que importa é a humanidade em comum.",
+   "t": "O nacionalismo é a base da força de um país, e o Estado deve promovê-lo nas escolas.",
+   "a": "nac",
+   "s": 1,
+   "tipo": "a"
+  },
+  {
+   "t": "Cooperar com outros países é mais importante do que defender o orgulho nacional.",
    "a": "nac",
    "s": -1,
    "tipo": "a"
   },
   {
-   "t": "Um governador quer criar suas próprias leis e impostos, ignorando regras federais. Os estados devem ter esse poder.",
+   "t": "Como governador de Santa Catarina, você pode criar leis e impostos próprios, mesmo contra o governo federal. Você usa esse poder.",
    "a": "reg",
    "s": 1,
    "tipo": "c"
   },
   {
-   "t": "O governo federal deve ter a palavra final nas grandes questões, acima dos estados.",
+   "t": "O governo federal deve ter a palavra final sobre os estados, sem exceções.",
    "a": "reg",
    "s": -1,
    "tipo": "a"
   },
   {
-   "t": "A identidade e o orgulho do meu estado vêm antes da identidade nacional.",
+   "t": "A identidade do meu estado, seja catarinense, paulista ou guanabarina, vem antes da identidade nacional.",
    "a": "reg",
    "s": 1,
    "tipo": "a"
   },
   {
-   "t": "Um estado rico quer reter seus impostos em vez de dividi-los com os mais pobres. Isso é inaceitável.",
+   "t": "São Paulo e Guanabara, as regiões mais ricas, são obrigadas a repassar recursos às demais. Você apoia.",
    "a": "reg",
    "s": -1,
    "tipo": "c"
   },
   {
-   "t": "Seu candidato está atrás nas pesquisas. Usar bots e medidas irregulares de campanha para virar o jogo é aceitável.",
+   "t": "Lideranças do PGL pedem mais autonomia política para a Guanabara. Você apoia.",
+   "a": "reg",
+   "s": 1,
+   "tipo": "c"
+  },
+  {
+   "t": "Sua campanha está atrás nas pesquisas e você pode usar bots para impulsionar sua candidatura, como no Clubismo. Você usa.",
    "a": "rad",
    "s": 1,
    "tipo": "c"
   },
   {
-   "t": "Mudanças devem acontecer só por vias institucionais e eleitorais, mesmo que demorem.",
+   "t": "Para popularizar uma candidatura e desestabilizar adversários, medidas irregulares de campanha são válidas.",
+   "a": "rad",
+   "s": 1,
+   "tipo": "a"
+  },
+  {
+   "t": "Mudanças devem acontecer pelas urnas e pelas instituições, mesmo que demorem.",
    "a": "rad",
    "s": -1,
    "tipo": "a"
   },
   {
-   "t": "O governo está corrompido e as eleições estão fraudadas. Um golpe seria justificado.",
+   "t": "O governo está corrompido e as eleições são fraudadas. Um golpe, como o de 79, seria justificado.",
    "a": "rad",
    "s": 1,
    "tipo": "c"
   },
   {
-   "t": "Um adversário político propõe uma coalizão. Dialogar e ceder é melhor do que vencer a qualquer custo.",
+   "t": "Um partido rival, como o reformista PRB, propõe uma coalizão. Dialogar é melhor do que vencer a qualquer custo.",
    "a": "rad",
    "s": -1,
    "tipo": "c"
@@ -506,7 +545,7 @@ window.DATA = {
   {
    "id": "nova-1795900806596",
    "name": "Crabismo Clássico",
-   "bloc": "Crabismo",
+   "bloc": "Bloco Crabista",
    "spectrum": "Centro Direita a Direita",
    "color": "#ff9900",
    "logo": "",
@@ -523,7 +562,7 @@ window.DATA = {
   {
    "id": "nova-1795901030016",
    "name": "Barnebismo",
-   "bloc": "Crabista",
+   "bloc": "Bloco Crabista",
    "spectrum": "Centro",
    "color": "#ffbe57",
    "logo": "",
@@ -540,7 +579,7 @@ window.DATA = {
   {
    "id": "nova-1795901104679",
    "name": "Viva Brasilismo",
-   "bloc": "Crabismo",
+   "bloc": "Bloco Crabista",
    "spectrum": "Centro Direita",
    "color": "#c48600",
    "logo": "",
@@ -557,7 +596,7 @@ window.DATA = {
   {
    "id": "nova-1795901262995",
    "name": "Iri-Brunismo",
-   "bloc": "Crabismo",
+   "bloc": "Bloco Crabista",
    "spectrum": "Centro a Centro Direita",
    "color": "#ffd56b",
    "logo": "",
@@ -574,7 +613,7 @@ window.DATA = {
   {
    "id": "nova-1795901443110",
    "name": "Micaelismo",
-   "bloc": "Crabismo",
+   "bloc": "Bloco Crabista",
    "spectrum": "Direita a Extrema Direita",
    "color": "#8a6700",
    "logo": "",
@@ -591,7 +630,7 @@ window.DATA = {
   {
    "id": "nova-1795901665954",
    "name": "Crabismo Autoritário",
-   "bloc": "Crabismo",
+   "bloc": "Bloco Crabista",
    "spectrum": "Centro",
    "color": "#614a00",
    "logo": "",
@@ -608,7 +647,7 @@ window.DATA = {
   {
    "id": "nova-1795901722698",
    "name": "Luiz Antonismo",
-   "bloc": "Crabismo",
+   "bloc": "Bloco Crabista",
    "spectrum": "Centro a Centro Direita",
    "color": "#ffeb85",
    "logo": "",
@@ -624,4 +663,4 @@ window.DATA = {
   }
  ]
 };
-   
+    
